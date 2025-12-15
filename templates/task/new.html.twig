@@ -1,0 +1,15 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}New Task{% endblock %}
+
+{% block body %}
+<div class="page-container">
+    <div class="task-form">
+        <h1>Create new Task</h1>
+
+        {{ include('task/_form.html.twig') }}
+
+        <a href="{{ path('app_task_index') }}" class="btn btn-secondary mt-3">back to list</a>
+    </div>
+</div>
+{% endblock %}

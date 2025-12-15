@@ -1,0 +1,45 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Task index{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+    <h1>Task index</h1>
+
+    <div class="task-list">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Id</th>
+                    <th>Title</th>
+                    <th>Description</th>
+                    <th>DueDate</th>
+                    <th>IsDone</th>
+                    <th>actions</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for task in tasks %}
+                <tr class="task-item{% if task.isDone %} completed{% endif %}">
+                    <td>{{ task.id }}</td>
+                    <td>{{ task.title }}</td>
+                    <td>{{ task.description }}</td>
+                    <td>{{ task.dueDate ? task.dueDate|date('Y-m-d H:i:s') : '' }}</td>
+                    <td>{{ task.isDone ? 'Yes' : 'No' }}</td>
+                    <td>
+                        <a href="{{ path('app_task_show', {'id': task.id}) }}" class="btn btn-sm btn-primary">show</a>
+                        <a href="{{ path('app_task_edit', {'id': task.id}) }}" class="btn btn-sm btn-secondary">edit</a>
+                    </td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="6" class="text-center">no records found</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <a href="{{ path('app_task_new') }}" class="btn btn-primary mt-3">Create new</a>
+</div>
+{% endblock %}
